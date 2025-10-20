@@ -19,5 +19,5 @@
   font-family: "Poppins", sans-serif;
 }
 a.active {
-  @apply  border-b-2 border-blue-700 bg-base-300;
+  @apply  border-b-2 border-blue-700 bg-base-300 text-gray-700;
 }

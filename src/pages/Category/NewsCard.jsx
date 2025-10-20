@@ -1,5 +1,6 @@
 import React from "react";
 import { Star, Eye, Share2 ,Bookmark} from "lucide-react";
+import { Link } from 'react-router';
 
 function NewsCard({ news }) {
   const {
@@ -9,8 +10,10 @@ function NewsCard({ news }) {
     author,
     thumbnail_url,
     details,
-    tags,
+    
   } = news;
+
+  
 
   // তারিখ format
   const formattedDate = new Date(author.published_date).toLocaleDateString(
@@ -64,9 +67,9 @@ function NewsCard({ news }) {
           {details.slice(0, 180)}...
         </p>
 
-        <button className="text-orange-500 font-semibold text-sm mt-2 hover:underline">
+        <Link to={`/news-details/${news.id}`} className="text-orange-500 font-semibold text-sm mt-2 hover:underline">
           Read More
-        </button>
+        </Link>
       </div>
 
       {/* Footer */}

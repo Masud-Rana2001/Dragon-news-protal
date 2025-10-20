@@ -4,12 +4,16 @@ import MyContainer from '../components/MyContainer'
 import LatestNew from '../components/LatestNew'
 import Navbar from '../components/Navbar'
 import AllCategories from '../components/AllCategories'
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation} from 'react-router';
 import RightAside from '../components/RightAside/RightAside'
+import Loading from './../pages/Loading';
+
 
 function HomeLayout() {
+  const { state } = useNavigation();
+ 
   return (
-    <MyContainer>
+    <MyContainer >
       <Header />
       <LatestNew />
       <Navbar />
@@ -18,7 +22,7 @@ function HomeLayout() {
           <AllCategories/>
         </aside>
         <section className="col-span-6 ">
-         <Outlet/> 
+         {state === "loading" ? <Loading/> :<Outlet/>  } 
         </section>
         <aside className='col-span-3 sticky top-0 h-fit'>
           <RightAside/>

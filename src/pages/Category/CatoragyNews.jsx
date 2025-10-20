@@ -6,11 +6,9 @@ import NewsCard from './NewsCard';
 
 function CatoragyNews() {
   const [categoryNews, setCategoryNews] = useState([]);
-  // const [loading, setLoading] = useState(false);
   let { id } = useParams();
   id=Number(id)
   const  allNews  = useLoaderData();
-  console.log(categoryNews)
   useEffect(() => {
     if (id === 0) {
       
@@ -35,7 +33,7 @@ function CatoragyNews() {
       
       <div>
         {
-          categoryNews.map(news => (<NewsCard key={news.key} news={ news} />))
+          categoryNews.map(news => (<NewsCard key={news.id} news={ news} />))
         }
         </div>
     </div>

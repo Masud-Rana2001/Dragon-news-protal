@@ -2,7 +2,7 @@ import React from 'react'
 
 function LoginWith() {
   return (
-    <div>
+    <div className="flex flex-col gap-2">
       <h2 className="text-2xl font-semibold">Login With</h2>
 
 {/* Google */}
